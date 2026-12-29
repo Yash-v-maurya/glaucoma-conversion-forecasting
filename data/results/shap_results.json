@@ -1,0 +1,896 @@
+{
+  "note": "Added on 27 Nov 2026, after the held-back cohorts were first scored. Exact interventional TreeSHAP of the shipped random survival forest's risk 1 - S(H) (raw, before calibration and the engine's monotone guard), fitted on all development rows. dev rows are explained in-sample.",
+  "splits_sha256": "fa2b825bf4761abe4ef4bd3059baa75b7bf6c11ad5b72943177ed257aaffeb09",
+  "versions": {
+    "shap": "0.54.1",
+    "scikit-survival": "0.28.0",
+    "glaucoma-outlook": "0.1.0"
+  },
+  "config": {
+    "baselines": {
+      "horizons": [
+        2.0,
+        3.0
+      ],
+      "logistic_c": 1.0,
+      "cox_alpha": 0.1,
+      "gbm_max_iter": 200,
+      "rsf_trees": 300,
+      "rsf_min_leaf": 15,
+      "rsf_max_features": "sqrt",
+      "seed": 20261117
+    },
+    "n_background": 100,
+    "seed": 20261117,
+    "tolerance": 1e-06
+  },
+  "background_rows": 100,
+  "additivity_tolerance": 1e-06,
+  "cohorts": {
+    "dev": {
+      "2y": {
+        "rows": 1680,
+        "background_risk": 0.09069,
+        "mean_risk": 0.08611,
+        "features": [
+          {
+            "feature": "td_min",
+            "label": "Worst TD point",
+            "mean_value": -7.0307,
+            "mean_abs_shap": 0.0206,
+            "mean_shap": 0.00115,
+            "spearman_value_vs_shap": -0.801
+          },
+          {
+            "feature": "mtd_mean",
+            "label": "Mean TD (average)",
+            "mean_value": -2.3079,
+            "mean_abs_shap": 0.02005,
+            "mean_shap": -0.00482,
+            "spearman_value_vs_shap": -0.934
+          },
+          {
+            "feature": "td_sd",
+            "label": "TD spread (SD)",
+            "mean_value": 1.7298,
+            "mean_abs_shap": 0.01881,
+            "mean_shap": 0.00445,
+            "spearman_value_vs_shap": 0.868
+          },
+          {
+            "feature": "age",
+            "label": "Age",
+            "mean_value": 63.8905,
+            "mean_abs_shap": 0.01369,
+            "mean_shap": 0.00146,
+            "spearman_value_vs_shap": 0.859
+          },
+          {
+            "feature": "n_td_le_minus5",
+            "label": "Points <= -5 dB",
+            "mean_value": 4.8982,
+            "mean_abs_shap": 0.01364,
+            "mean_shap": -0.00301,
+            "spearman_value_vs_shap": 0.89
+          },
+          {
+            "feature": "n_prior_loss_tests",
+            "label": "Earlier unconfirmed loss tests",
+            "mean_value": 0.325,
+            "mean_abs_shap": 0.01293,
+            "mean_shap": -0.00048,
+            "spearman_value_vs_shap": 0.776
+          },
+          {
+            "feature": "inf_mean",
+            "label": "Inferior hemifield TD",
+            "mean_value": -2.3649,
+            "mean_abs_shap": 0.00623,
+            "mean_shap": -0.00174,
+            "spearman_value_vs_shap": -0.553
+          },
+          {
+            "feature": "mtd",
+            "label": "Mean TD (latest)",
+            "mean_value": -2.2507,
+            "mean_abs_shap": 0.00595,
+            "mean_shap": -0.00135,
+            "spearman_value_vs_shap": -0.878
+          },
+          {
+            "feature": "sup_mean",
+            "label": "Superior hemifield TD",
+            "mean_value": -2.1366,
+            "mean_abs_shap": 0.00425,
+            "mean_shap": -0.00114,
+            "spearman_value_vs_shap": -0.615
+          },
+          {
+            "feature": "n_tests",
+            "label": "Number of tests",
+            "mean_value": 4.6042,
+            "mean_abs_shap": 0.00214,
+            "mean_shap": 0.00012,
+            "spearman_value_vs_shap": 0.915
+          },
+          {
+            "feature": "mtd_slope",
+            "label": "Mean TD slope",
+            "mean_value": 0.0516,
+            "mean_abs_shap": 0.00208,
+            "mean_shap": 0.00036,
+            "spearman_value_vs_shap": 0.736
+          },
+          {
+            "feature": "years_followed",
+            "label": "Years followed",
+            "mean_value": 5.5872,
+            "mean_abs_shap": 0.00188,
+            "mean_shap": 0.0001,
+            "spearman_value_vs_shap": -0.079
+          },
+          {
+            "feature": "hemi_diff",
+            "label": "Hemifield difference",
+            "mean_value": 0.2283,
+            "mean_abs_shap": 0.00141,
+            "mean_shap": 0.00014,
+            "spearman_value_vs_shap": -0.699
+          },
+          {
+            "feature": "sex_F",
+            "label": "Sex: female",
+            "mean_value": 0.5155,
+            "mean_abs_shap": 0.0008,
+            "mean_shap": 0.0001,
+            "spearman_value_vs_shap": -0.849
+          },
+          {
+            "feature": "sex_M",
+            "label": "Sex: male",
+            "mean_value": 0.3815,
+            "mean_abs_shap": 0.00047,
+            "mean_shap": 0.00013,
+            "spearman_value_vs_shap": 0.841
+          },
+          {
+            "feature": "eye_L",
+            "label": "Left eye",
+            "mean_value": 0.4631,
+            "mean_abs_shap": 0.00039,
+            "mean_shap": -8e-05,
+            "spearman_value_vs_shap": 0.812
+          },
+          {
+            "feature": "sex_unknown",
+            "label": "Sex: unknown",
+            "mean_value": 0.103,
+            "mean_abs_shap": 7e-05,
+            "mean_shap": 2e-05,
+            "spearman_value_vs_shap": 0.05
+          }
+        ]
+      },
+      "3y": {
+        "rows": 1680,
+        "background_risk": 0.13981,
+        "mean_risk": 0.13134,
+        "features": [
+          {
+            "feature": "mtd_mean",
+            "label": "Mean TD (average)",
+            "mean_value": -2.3079,
+            "mean_abs_shap": 0.02974,
+            "mean_shap": -0.00697,
+            "spearman_value_vs_shap": -0.951
+          },
+          {
+            "feature": "td_min",
+            "label": "Worst TD point",
+            "mean_value": -7.0307,
+            "mean_abs_shap": 0.02492,
+            "mean_shap": 0.00142,
+            "spearman_value_vs_shap": -0.823
+          },
+          {
+            "feature": "td_sd",
+            "label": "TD spread (SD)",
+            "mean_value": 1.7298,
+            "mean_abs_shap": 0.02262,
+            "mean_shap": 0.00507,
+            "spearman_value_vs_shap": 0.859
+          },
+          {
+            "feature": "n_td_le_minus5",
+            "label": "Points <= -5 dB",
+            "mean_value": 4.8982,
+            "mean_abs_shap": 0.02054,
+            "mean_shap": -0.00445,
+            "spearman_value_vs_shap": 0.933
+          },
+          {
+            "feature": "age",
+            "label": "Age",
+            "mean_value": 63.8905,
+            "mean_abs_shap": 0.01825,
+            "mean_shap": 0.00174,
+            "spearman_value_vs_shap": 0.878
+          },
+          {
+            "feature": "n_prior_loss_tests",
+            "label": "Earlier unconfirmed loss tests",
+            "mean_value": 0.325,
+            "mean_abs_shap": 0.0167,
+            "mean_shap": -0.00066,
+            "spearman_value_vs_shap": 0.775
+          },
+          {
+            "feature": "mtd",
+            "label": "Mean TD (latest)",
+            "mean_value": -2.2507,
+            "mean_abs_shap": 0.00943,
+            "mean_shap": -0.00195,
+            "spearman_value_vs_shap": -0.909
+          },
+          {
+            "feature": "inf_mean",
+            "label": "Inferior hemifield TD",
+            "mean_value": -2.3649,
+            "mean_abs_shap": 0.00883,
+            "mean_shap": -0.00228,
+            "spearman_value_vs_shap": -0.711
+          },
+          {
+            "feature": "sup_mean",
+            "label": "Superior hemifield TD",
+            "mean_value": -2.1366,
+            "mean_abs_shap": 0.00699,
+            "mean_shap": -0.00184,
+            "spearman_value_vs_shap": -0.745
+          },
+          {
+            "feature": "years_followed",
+            "label": "Years followed",
+            "mean_value": 5.5872,
+            "mean_abs_shap": 0.0037,
+            "mean_shap": 0.00016,
+            "spearman_value_vs_shap": -0.143
+          },
+          {
+            "feature": "n_tests",
+            "label": "Number of tests",
+            "mean_value": 4.6042,
+            "mean_abs_shap": 0.00306,
+            "mean_shap": 0.00023,
+            "spearman_value_vs_shap": 0.878
+          },
+          {
+            "feature": "mtd_slope",
+            "label": "Mean TD slope",
+            "mean_value": 0.0516,
+            "mean_abs_shap": 0.00238,
+            "mean_shap": 0.00043,
+            "spearman_value_vs_shap": 0.39
+          },
+          {
+            "feature": "hemi_diff",
+            "label": "Hemifield difference",
+            "mean_value": 0.2283,
+            "mean_abs_shap": 0.00167,
+            "mean_shap": 0.00035,
+            "spearman_value_vs_shap": -0.443
+          },
+          {
+            "feature": "sex_F",
+            "label": "Sex: female",
+            "mean_value": 0.5155,
+            "mean_abs_shap": 0.00092,
+            "mean_shap": 9e-05,
+            "spearman_value_vs_shap": -0.791
+          },
+          {
+            "feature": "sex_M",
+            "label": "Sex: male",
+            "mean_value": 0.3815,
+            "mean_abs_shap": 0.00084,
+            "mean_shap": 0.00022,
+            "spearman_value_vs_shap": 0.841
+          },
+          {
+            "feature": "eye_L",
+            "label": "Left eye",
+            "mean_value": 0.4631,
+            "mean_abs_shap": 0.00043,
+            "mean_shap": -6e-05,
+            "spearman_value_vs_shap": 0.526
+          },
+          {
+            "feature": "sex_unknown",
+            "label": "Sex: unknown",
+            "mean_value": 0.103,
+            "mean_abs_shap": 0.00013,
+            "mean_shap": 4e-05,
+            "spearman_value_vs_shap": -0.149
+          }
+        ]
+      }
+    },
+    "uwhvf_test": {
+      "2y": {
+        "rows": 328,
+        "background_risk": 0.09069,
+        "mean_risk": 0.07878,
+        "features": [
+          {
+            "feature": "mtd_mean",
+            "label": "Mean TD (average)",
+            "mean_value": -2.2357,
+            "mean_abs_shap": 0.02033,
+            "mean_shap": -0.00699,
+            "spearman_value_vs_shap": -0.94
+          },
+          {
+            "feature": "td_min",
+            "label": "Worst TD point",
+            "mean_value": -6.9036,
+            "mean_abs_shap": 0.01929,
+            "mean_shap": -0.00047,
+            "spearman_value_vs_shap": -0.82
+          },
+          {
+            "feature": "td_sd",
+            "label": "TD spread (SD)",
+            "mean_value": 1.7237,
+            "mean_abs_shap": 0.01815,
+            "mean_shap": 0.00571,
+            "spearman_value_vs_shap": 0.917
+          },
+          {
+            "feature": "n_td_le_minus5",
+            "label": "Points <= -5 dB",
+            "mean_value": 4.5122,
+            "mean_abs_shap": 0.01326,
+            "mean_shap": -0.00371,
+            "spearman_value_vs_shap": 0.894
+          },
+          {
+            "feature": "age",
+            "label": "Age",
+            "mean_value": 63.7743,
+            "mean_abs_shap": 0.01282,
+            "mean_shap": 6e-05,
+            "spearman_value_vs_shap": 0.866
+          },
+          {
+            "feature": "n_prior_loss_tests",
+            "label": "Earlier unconfirmed loss tests",
+            "mean_value": 0.2683,
+            "mean_abs_shap": 0.01241,
+            "mean_shap": -0.00179,
+            "spearman_value_vs_shap": 0.735
+          },
+          {
+            "feature": "inf_mean",
+            "label": "Inferior hemifield TD",
+            "mean_value": -2.2628,
+            "mean_abs_shap": 0.00596,
+            "mean_shap": -0.00238,
+            "spearman_value_vs_shap": -0.554
+          },
+          {
+            "feature": "mtd",
+            "label": "Mean TD (latest)",
+            "mean_value": -2.204,
+            "mean_abs_shap": 0.00585,
+            "mean_shap": -0.00205,
+            "spearman_value_vs_shap": -0.886
+          },
+          {
+            "feature": "sup_mean",
+            "label": "Superior hemifield TD",
+            "mean_value": -2.1452,
+            "mean_abs_shap": 0.00339,
+            "mean_shap": -0.00147,
+            "spearman_value_vs_shap": -0.689
+          },
+          {
+            "feature": "n_tests",
+            "label": "Number of tests",
+            "mean_value": 4.7591,
+            "mean_abs_shap": 0.00209,
+            "mean_shap": 0.00024,
+            "spearman_value_vs_shap": 0.934
+          },
+          {
+            "feature": "mtd_slope",
+            "label": "Mean TD slope",
+            "mean_value": 0.0695,
+            "mean_abs_shap": 0.00195,
+            "mean_shap": 0.00057,
+            "spearman_value_vs_shap": 0.775
+          },
+          {
+            "feature": "years_followed",
+            "label": "Years followed",
+            "mean_value": 5.8467,
+            "mean_abs_shap": 0.0018,
+            "mean_shap": -3e-05,
+            "spearman_value_vs_shap": -0.051
+          },
+          {
+            "feature": "hemi_diff",
+            "label": "Hemifield difference",
+            "mean_value": 0.1177,
+            "mean_abs_shap": 0.00141,
+            "mean_shap": 0.00038,
+            "spearman_value_vs_shap": -0.757
+          },
+          {
+            "feature": "sex_F",
+            "label": "Sex: female",
+            "mean_value": 0.6006,
+            "mean_abs_shap": 0.00073,
+            "mean_shap": -1e-05,
+            "spearman_value_vs_shap": -0.836
+          },
+          {
+            "feature": "sex_M",
+            "label": "Sex: male",
+            "mean_value": 0.3201,
+            "mean_abs_shap": 0.00045,
+            "mean_shap": 8e-05,
+            "spearman_value_vs_shap": 0.808
+          },
+          {
+            "feature": "eye_L",
+            "label": "Left eye",
+            "mean_value": 0.4665,
+            "mean_abs_shap": 0.00037,
+            "mean_shap": -8e-05,
+            "spearman_value_vs_shap": 0.818
+          },
+          {
+            "feature": "sex_unknown",
+            "label": "Sex: unknown",
+            "mean_value": 0.0793,
+            "mean_abs_shap": 6e-05,
+            "mean_shap": 3e-05,
+            "spearman_value_vs_shap": 0.101
+          }
+        ]
+      },
+      "3y": {
+        "rows": 328,
+        "background_risk": 0.13981,
+        "mean_risk": 0.12144,
+        "features": [
+          {
+            "feature": "mtd_mean",
+            "label": "Mean TD (average)",
+            "mean_value": -2.2357,
+            "mean_abs_shap": 0.03008,
+            "mean_shap": -0.01012,
+            "spearman_value_vs_shap": -0.959
+          },
+          {
+            "feature": "td_min",
+            "label": "Worst TD point",
+            "mean_value": -6.9036,
+            "mean_abs_shap": 0.02343,
+            "mean_shap": -0.00036,
+            "spearman_value_vs_shap": -0.838
+          },
+          {
+            "feature": "td_sd",
+            "label": "TD spread (SD)",
+            "mean_value": 1.7237,
+            "mean_abs_shap": 0.02162,
+            "mean_shap": 0.00665,
+            "spearman_value_vs_shap": 0.91
+          },
+          {
+            "feature": "n_td_le_minus5",
+            "label": "Points <= -5 dB",
+            "mean_value": 4.5122,
+            "mean_abs_shap": 0.01977,
+            "mean_shap": -0.00541,
+            "spearman_value_vs_shap": 0.932
+          },
+          {
+            "feature": "age",
+            "label": "Age",
+            "mean_value": 63.7743,
+            "mean_abs_shap": 0.01722,
+            "mean_shap": -0.00015,
+            "spearman_value_vs_shap": 0.889
+          },
+          {
+            "feature": "n_prior_loss_tests",
+            "label": "Earlier unconfirmed loss tests",
+            "mean_value": 0.2683,
+            "mean_abs_shap": 0.01598,
+            "mean_shap": -0.00249,
+            "spearman_value_vs_shap": 0.735
+          },
+          {
+            "feature": "mtd",
+            "label": "Mean TD (latest)",
+            "mean_value": -2.204,
+            "mean_abs_shap": 0.00922,
+            "mean_shap": -0.00294,
+            "spearman_value_vs_shap": -0.916
+          },
+          {
+            "feature": "inf_mean",
+            "label": "Inferior hemifield TD",
+            "mean_value": -2.2628,
+            "mean_abs_shap": 0.00845,
+            "mean_shap": -0.00321,
+            "spearman_value_vs_shap": -0.722
+          },
+          {
+            "feature": "sup_mean",
+            "label": "Superior hemifield TD",
+            "mean_value": -2.1452,
+            "mean_abs_shap": 0.00588,
+            "mean_shap": -0.00221,
+            "spearman_value_vs_shap": -0.803
+          },
+          {
+            "feature": "years_followed",
+            "label": "Years followed",
+            "mean_value": 5.8467,
+            "mean_abs_shap": 0.00354,
+            "mean_shap": -2e-05,
+            "spearman_value_vs_shap": -0.109
+          },
+          {
+            "feature": "n_tests",
+            "label": "Number of tests",
+            "mean_value": 4.7591,
+            "mean_abs_shap": 0.00299,
+            "mean_shap": 0.0004,
+            "spearman_value_vs_shap": 0.902
+          },
+          {
+            "feature": "mtd_slope",
+            "label": "Mean TD slope",
+            "mean_value": 0.0695,
+            "mean_abs_shap": 0.00222,
+            "mean_shap": 0.0007,
+            "spearman_value_vs_shap": 0.406
+          },
+          {
+            "feature": "hemi_diff",
+            "label": "Hemifield difference",
+            "mean_value": 0.1177,
+            "mean_abs_shap": 0.00169,
+            "mean_shap": 0.0007,
+            "spearman_value_vs_shap": -0.514
+          },
+          {
+            "feature": "sex_F",
+            "label": "Sex: female",
+            "mean_value": 0.6006,
+            "mean_abs_shap": 0.00081,
+            "mean_shap": -1e-05,
+            "spearman_value_vs_shap": -0.802
+          },
+          {
+            "feature": "sex_M",
+            "label": "Sex: male",
+            "mean_value": 0.3201,
+            "mean_abs_shap": 0.00079,
+            "mean_shap": 0.00011,
+            "spearman_value_vs_shap": 0.808
+          },
+          {
+            "feature": "eye_L",
+            "label": "Left eye",
+            "mean_value": 0.4665,
+            "mean_abs_shap": 0.00041,
+            "mean_shap": -7e-05,
+            "spearman_value_vs_shap": 0.432
+          },
+          {
+            "feature": "sex_unknown",
+            "label": "Sex: unknown",
+            "mean_value": 0.0793,
+            "mean_abs_shap": 0.00012,
+            "mean_shap": 6e-05,
+            "spearman_value_vs_shap": 0.047
+          }
+        ]
+      }
+    },
+    "rotterdam": {
+      "2y": {
+        "rows": 541,
+        "background_risk": 0.09069,
+        "mean_risk": 0.03849,
+        "features": [
+          {
+            "feature": "mtd_mean",
+            "label": "Mean TD (average)",
+            "mean_value": -0.5415,
+            "mean_abs_shap": 0.02954,
+            "mean_shap": -0.02888,
+            "spearman_value_vs_shap": -0.244
+          },
+          {
+            "feature": "td_min",
+            "label": "Worst TD point",
+            "mean_value": -6.0647,
+            "mean_abs_shap": 0.01793,
+            "mean_shap": -0.00507,
+            "spearman_value_vs_shap": -0.667
+          },
+          {
+            "feature": "td_sd",
+            "label": "TD spread (SD)",
+            "mean_value": 1.9643,
+            "mean_abs_shap": 0.01736,
+            "mean_shap": 0.01186,
+            "spearman_value_vs_shap": 0.967
+          },
+          {
+            "feature": "n_td_le_minus5",
+            "label": "Points <= -5 dB",
+            "mean_value": 2.2773,
+            "mean_abs_shap": 0.01396,
+            "mean_shap": -0.01083,
+            "spearman_value_vs_shap": 0.732
+          },
+          {
+            "feature": "n_prior_loss_tests",
+            "label": "Earlier unconfirmed loss tests",
+            "mean_value": 0.3346,
+            "mean_abs_shap": 0.0118,
+            "mean_shap": -0.00233,
+            "spearman_value_vs_shap": 0.711
+          },
+          {
+            "feature": "age",
+            "label": "Age",
+            "mean_value": 63.4062,
+            "mean_abs_shap": 0.00907,
+            "mean_shap": -0.00119,
+            "spearman_value_vs_shap": 0.857
+          },
+          {
+            "feature": "mtd",
+            "label": "Mean TD (latest)",
+            "mean_value": -0.4487,
+            "mean_abs_shap": 0.0084,
+            "mean_shap": -0.008,
+            "spearman_value_vs_shap": -0.187
+          },
+          {
+            "feature": "sup_mean",
+            "label": "Superior hemifield TD",
+            "mean_value": -0.3025,
+            "mean_abs_shap": 0.00659,
+            "mean_shap": -0.00617,
+            "spearman_value_vs_shap": -0.425
+          },
+          {
+            "feature": "inf_mean",
+            "label": "Inferior hemifield TD",
+            "mean_value": -0.5948,
+            "mean_abs_shap": 0.00565,
+            "mean_shap": -0.00539,
+            "spearman_value_vs_shap": -0.053
+          },
+          {
+            "feature": "n_tests",
+            "label": "Number of tests",
+            "mean_value": 8.1996,
+            "mean_abs_shap": 0.00284,
+            "mean_shap": 0.00237,
+            "spearman_value_vs_shap": 0.822
+          },
+          {
+            "feature": "mtd_slope",
+            "label": "Mean TD slope",
+            "mean_value": 0.1191,
+            "mean_abs_shap": 0.00211,
+            "mean_shap": 0.00114,
+            "spearman_value_vs_shap": 0.856
+          },
+          {
+            "feature": "hemi_diff",
+            "label": "Hemifield difference",
+            "mean_value": 0.2923,
+            "mean_abs_shap": 0.00152,
+            "mean_shap": 0.00035,
+            "spearman_value_vs_shap": -0.864
+          },
+          {
+            "feature": "years_followed",
+            "label": "Years followed",
+            "mean_value": 3.8531,
+            "mean_abs_shap": 0.00087,
+            "mean_shap": -0.00057,
+            "spearman_value_vs_shap": -0.805
+          },
+          {
+            "feature": "sex_F",
+            "label": "Sex: female",
+            "mean_value": 0.3715,
+            "mean_abs_shap": 0.00062,
+            "mean_shap": 0.0002,
+            "spearman_value_vs_shap": -0.837
+          },
+          {
+            "feature": "sex_M",
+            "label": "Sex: male",
+            "mean_value": 0.6285,
+            "mean_abs_shap": 0.00039,
+            "mean_shap": 0.00028,
+            "spearman_value_vs_shap": 0.837
+          },
+          {
+            "feature": "eye_L",
+            "label": "Left eye",
+            "mean_value": 0.6026,
+            "mean_abs_shap": 0.00026,
+            "mean_shap": 3e-05,
+            "spearman_value_vs_shap": 0.841
+          },
+          {
+            "feature": "sex_unknown",
+            "label": "Sex: unknown",
+            "mean_value": 0.0,
+            "mean_abs_shap": 2e-05,
+            "mean_shap": 0.0,
+            "spearman_value_vs_shap": null
+          }
+        ]
+      },
+      "3y": {
+        "rows": 541,
+        "background_risk": 0.13981,
+        "mean_risk": 0.05799,
+        "features": [
+          {
+            "feature": "mtd_mean",
+            "label": "Mean TD (average)",
+            "mean_value": -0.5415,
+            "mean_abs_shap": 0.04488,
+            "mean_shap": -0.04358,
+            "spearman_value_vs_shap": -0.284
+          },
+          {
+            "feature": "td_min",
+            "label": "Worst TD point",
+            "mean_value": -6.0647,
+            "mean_abs_shap": 0.02245,
+            "mean_shap": -0.00634,
+            "spearman_value_vs_shap": -0.718
+          },
+          {
+            "feature": "n_td_le_minus5",
+            "label": "Points <= -5 dB",
+            "mean_value": 2.2773,
+            "mean_abs_shap": 0.02126,
+            "mean_shap": -0.01634,
+            "spearman_value_vs_shap": 0.819
+          },
+          {
+            "feature": "td_sd",
+            "label": "TD spread (SD)",
+            "mean_value": 1.9643,
+            "mean_abs_shap": 0.02113,
+            "mean_shap": 0.0142,
+            "spearman_value_vs_shap": 0.963
+          },
+          {
+            "feature": "n_prior_loss_tests",
+            "label": "Earlier unconfirmed loss tests",
+            "mean_value": 0.3346,
+            "mean_abs_shap": 0.01581,
+            "mean_shap": -0.00314,
+            "spearman_value_vs_shap": 0.71
+          },
+          {
+            "feature": "mtd",
+            "label": "Mean TD (latest)",
+            "mean_value": -0.4487,
+            "mean_abs_shap": 0.0129,
+            "mean_shap": -0.0122,
+            "spearman_value_vs_shap": -0.259
+          },
+          {
+            "feature": "age",
+            "label": "Age",
+            "mean_value": 63.4062,
+            "mean_abs_shap": 0.01181,
+            "mean_shap": -0.00153,
+            "spearman_value_vs_shap": 0.889
+          },
+          {
+            "feature": "sup_mean",
+            "label": "Superior hemifield TD",
+            "mean_value": -0.3025,
+            "mean_abs_shap": 0.01076,
+            "mean_shap": -0.01003,
+            "spearman_value_vs_shap": -0.456
+          },
+          {
+            "feature": "inf_mean",
+            "label": "Inferior hemifield TD",
+            "mean_value": -0.5948,
+            "mean_abs_shap": 0.0085,
+            "mean_shap": -0.00805,
+            "spearman_value_vs_shap": -0.161
+          },
+          {
+            "feature": "n_tests",
+            "label": "Number of tests",
+            "mean_value": 8.1996,
+            "mean_abs_shap": 0.00391,
+            "mean_shap": 0.00325,
+            "spearman_value_vs_shap": 0.833
+          },
+          {
+            "feature": "mtd_slope",
+            "label": "Mean TD slope",
+            "mean_value": 0.1191,
+            "mean_abs_shap": 0.00211,
+            "mean_shap": 0.00131,
+            "spearman_value_vs_shap": 0.692
+          },
+          {
+            "feature": "years_followed",
+            "label": "Years followed",
+            "mean_value": 3.8531,
+            "mean_abs_shap": 0.00203,
+            "mean_shap": -0.00092,
+            "spearman_value_vs_shap": -0.871
+          },
+          {
+            "feature": "hemi_diff",
+            "label": "Hemifield difference",
+            "mean_value": 0.2923,
+            "mean_abs_shap": 0.00157,
+            "mean_shap": 0.00076,
+            "spearman_value_vs_shap": -0.606
+          },
+          {
+            "feature": "sex_F",
+            "label": "Sex: female",
+            "mean_value": 0.3715,
+            "mean_abs_shap": 0.00072,
+            "mean_shap": 0.00023,
+            "spearman_value_vs_shap": -0.83
+          },
+          {
+            "feature": "sex_M",
+            "label": "Sex: male",
+            "mean_value": 0.6285,
+            "mean_abs_shap": 0.00071,
+            "mean_shap": 0.0005,
+            "spearman_value_vs_shap": 0.837
+          },
+          {
+            "feature": "eye_L",
+            "label": "Left eye",
+            "mean_value": 0.6026,
+            "mean_abs_shap": 0.00023,
+            "mean_shap": 2e-05,
+            "spearman_value_vs_shap": 0.407
+          },
+          {
+            "feature": "sex_unknown",
+            "label": "Sex: unknown",
+            "mean_value": 0.0,
+            "mean_abs_shap": 4e-05,
+            "mean_shap": 3e-05,
+            "spearman_value_vs_shap": null
+          }
+        ]
+      }
+    }
+  },
+  "seconds": 87.9
+}

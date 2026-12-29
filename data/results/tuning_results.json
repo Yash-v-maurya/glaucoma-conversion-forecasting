@@ -1,0 +1,651 @@
+{
+  "note": "Added on 27 Nov 2026, after the held-back cohorts were first scored. Nested CV on the UWHVF development folds only; the shipped models are unchanged. Positive gains mean the first-named model is better.",
+  "splits_sha256": "fa2b825bf4761abe4ef4bd3059baa75b7bf6c11ad5b72943177ed257aaffeb09",
+  "config": {
+    "baselines": {
+      "horizons": [
+        2.0,
+        3.0
+      ],
+      "logistic_c": 1.0,
+      "cox_alpha": 0.1,
+      "gbm_max_iter": 200,
+      "rsf_trees": 300,
+      "rsf_min_leaf": 15,
+      "rsf_max_features": "sqrt",
+      "seed": 20261117
+    },
+    "onset": {
+      "interval": 0.5,
+      "max_time": 3.0,
+      "max_len": 10,
+      "train": {
+        "hidden": 32,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 128,
+        "max_epochs": 60,
+        "patience": 8,
+        "val_frac": 0.15,
+        "seed": 20261117
+      }
+    },
+    "rate": {
+      "max_len": 10,
+      "train": {
+        "hidden": 32,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 128,
+        "max_epochs": 60,
+        "patience": 8,
+        "val_frac": 0.15,
+        "seed": 20261117
+      }
+    },
+    "progression": {
+      "min_context": 3,
+      "window": 3,
+      "max_horizon": 5.0,
+      "horizon_bins": [
+        1.0,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "poplr_context": 5,
+      "min_future": 3,
+      "min_future_years": 2.0,
+      "fast_slope": -1.0,
+      "poplr_alpha": 0.05,
+      "max_perm": 5000,
+      "seed": 20261117
+    },
+    "rsf_grid": [
+      {
+        "rsf_min_leaf": 15,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 5,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 5,
+        "rsf_max_features": 0.5
+      },
+      {
+        "rsf_min_leaf": 15,
+        "rsf_max_features": 0.5
+      },
+      {
+        "rsf_min_leaf": 30,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 30,
+        "rsf_max_features": 0.5
+      },
+      {
+        "rsf_min_leaf": 60,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 60,
+        "rsf_max_features": 0.5
+      }
+    ],
+    "gru_grid": [
+      {
+        "hidden": 32,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 16,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 16,
+        "weight_decay": 0.001
+      },
+      {
+        "hidden": 32,
+        "weight_decay": 0.001
+      },
+      {
+        "hidden": 64,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 64,
+        "weight_decay": 0.001
+      }
+    ],
+    "rsf_search_trees": 100,
+    "n_boot": 1000
+  },
+  "rsf": {
+    "grid": [
+      {
+        "rsf_min_leaf": 15,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 5,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 5,
+        "rsf_max_features": 0.5
+      },
+      {
+        "rsf_min_leaf": 15,
+        "rsf_max_features": 0.5
+      },
+      {
+        "rsf_min_leaf": 30,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 30,
+        "rsf_max_features": 0.5
+      },
+      {
+        "rsf_min_leaf": 60,
+        "rsf_max_features": "sqrt"
+      },
+      {
+        "rsf_min_leaf": 60,
+        "rsf_max_features": 0.5
+      }
+    ],
+    "search_trees": 100,
+    "final_trees": 300,
+    "inner_score": "pooled inner-CV AUROC, mean of the horizons",
+    "inner_auroc_by_setting": [
+      {
+        "setting": {
+          "rsf_min_leaf": 15,
+          "rsf_max_features": "sqrt"
+        },
+        "mean_over_outer_folds": 0.8412
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 5,
+          "rsf_max_features": "sqrt"
+        },
+        "mean_over_outer_folds": 0.8369
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 5,
+          "rsf_max_features": 0.5
+        },
+        "mean_over_outer_folds": 0.8319
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 15,
+          "rsf_max_features": 0.5
+        },
+        "mean_over_outer_folds": 0.8414
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 30,
+          "rsf_max_features": "sqrt"
+        },
+        "mean_over_outer_folds": 0.8419
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 30,
+          "rsf_max_features": 0.5
+        },
+        "mean_over_outer_folds": 0.8404
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 60,
+          "rsf_max_features": "sqrt"
+        },
+        "mean_over_outer_folds": 0.8355
+      },
+      {
+        "setting": {
+          "rsf_min_leaf": 60,
+          "rsf_max_features": 0.5
+        },
+        "mean_over_outer_folds": 0.8383
+      }
+    ],
+    "per_outer_fold": [
+      {
+        "fold": "fold0",
+        "chosen": {
+          "rsf_min_leaf": 15,
+          "rsf_max_features": "sqrt"
+        },
+        "inner_auroc": 0.8598
+      },
+      {
+        "fold": "fold1",
+        "chosen": {
+          "rsf_min_leaf": 15,
+          "rsf_max_features": "sqrt"
+        },
+        "inner_auroc": 0.8461
+      },
+      {
+        "fold": "fold2",
+        "chosen": {
+          "rsf_min_leaf": 60,
+          "rsf_max_features": 0.5
+        },
+        "inner_auroc": 0.8349
+      },
+      {
+        "fold": "fold3",
+        "chosen": {
+          "rsf_min_leaf": 30,
+          "rsf_max_features": 0.5
+        },
+        "inner_auroc": 0.8383
+      },
+      {
+        "fold": "fold4",
+        "chosen": {
+          "rsf_min_leaf": 30,
+          "rsf_max_features": "sqrt"
+        },
+        "inner_auroc": 0.8349
+      }
+    ],
+    "best_overall": {
+      "rsf_min_leaf": 30,
+      "rsf_max_features": "sqrt"
+    }
+  },
+  "gru": {
+    "grid": [
+      {
+        "hidden": 32,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 16,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 16,
+        "weight_decay": 0.001
+      },
+      {
+        "hidden": 32,
+        "weight_decay": 0.001
+      },
+      {
+        "hidden": 64,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 64,
+        "weight_decay": 0.001
+      }
+    ],
+    "inner_score": "lowest early-stopping validation loss (patient-level 15 % of the training folds)",
+    "val_loss_by_setting": [
+      {
+        "setting": {
+          "hidden": 32,
+          "weight_decay": 0.0001
+        },
+        "mean_over_outer_folds": 0.5906
+      },
+      {
+        "setting": {
+          "hidden": 16,
+          "weight_decay": 0.0001
+        },
+        "mean_over_outer_folds": 0.59652
+      },
+      {
+        "setting": {
+          "hidden": 16,
+          "weight_decay": 0.001
+        },
+        "mean_over_outer_folds": 0.59625
+      },
+      {
+        "setting": {
+          "hidden": 32,
+          "weight_decay": 0.001
+        },
+        "mean_over_outer_folds": 0.5911
+      },
+      {
+        "setting": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "mean_over_outer_folds": 0.58139
+      },
+      {
+        "setting": {
+          "hidden": 64,
+          "weight_decay": 0.001
+        },
+        "mean_over_outer_folds": 0.5823
+      }
+    ],
+    "per_outer_fold": [
+      {
+        "fold": "fold0",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 0.38724
+      },
+      {
+        "fold": "fold1",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 0.55043
+      },
+      {
+        "fold": "fold2",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 0.65846
+      },
+      {
+        "fold": "fold3",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 0.55838
+      },
+      {
+        "fold": "fold4",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.001
+        },
+        "val_loss": 0.7499
+      }
+    ],
+    "best_overall": {
+      "hidden": 64,
+      "weight_decay": 0.0001
+    }
+  },
+  "rate_gru": {
+    "grid": [
+      {
+        "hidden": 32,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 16,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 16,
+        "weight_decay": 0.001
+      },
+      {
+        "hidden": 32,
+        "weight_decay": 0.001
+      },
+      {
+        "hidden": 64,
+        "weight_decay": 0.0001
+      },
+      {
+        "hidden": 64,
+        "weight_decay": 0.001
+      }
+    ],
+    "inner_score": "lowest early-stopping validation loss (patient-level 15 % of the training folds)",
+    "val_loss_by_setting": [
+      {
+        "setting": {
+          "hidden": 32,
+          "weight_decay": 0.0001
+        },
+        "mean_over_outer_folds": 1.64926
+      },
+      {
+        "setting": {
+          "hidden": 16,
+          "weight_decay": 0.0001
+        },
+        "mean_over_outer_folds": 1.64791
+      },
+      {
+        "setting": {
+          "hidden": 16,
+          "weight_decay": 0.001
+        },
+        "mean_over_outer_folds": 1.64376
+      },
+      {
+        "setting": {
+          "hidden": 32,
+          "weight_decay": 0.001
+        },
+        "mean_over_outer_folds": 1.64244
+      },
+      {
+        "setting": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "mean_over_outer_folds": 1.65531
+      },
+      {
+        "setting": {
+          "hidden": 64,
+          "weight_decay": 0.001
+        },
+        "mean_over_outer_folds": 1.64949
+      }
+    ],
+    "per_outer_fold": [
+      {
+        "fold": "fold0",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 1.6156
+      },
+      {
+        "fold": "fold1",
+        "chosen": {
+          "hidden": 32,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 1.65479
+      },
+      {
+        "fold": "fold2",
+        "chosen": {
+          "hidden": 64,
+          "weight_decay": 0.001
+        },
+        "val_loss": 1.5388
+      },
+      {
+        "fold": "fold3",
+        "chosen": {
+          "hidden": 16,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 1.63501
+      },
+      {
+        "fold": "fold4",
+        "chosen": {
+          "hidden": 32,
+          "weight_decay": 0.0001
+        },
+        "val_loss": 1.68947
+      }
+    ],
+    "best_overall": {
+      "hidden": 32,
+      "weight_decay": 0.001
+    }
+  },
+  "onset": {
+    "2y": {
+      "auroc": {
+        "rsf": 0.8609,
+        "rsf_tuned": 0.8575,
+        "gru": 0.8317,
+        "gru_tuned": 0.818
+      },
+      "gains": {
+        "rsf_tuned_vs_rsf": {
+          "auroc_gain": {
+            "estimate": -0.0035,
+            "ci95": [
+              -0.0083,
+              0.001
+            ]
+          },
+          "clearly_better": false
+        },
+        "gru_tuned_vs_gru": {
+          "auroc_gain": {
+            "estimate": -0.0138,
+            "ci95": [
+              -0.0261,
+              -0.0025
+            ]
+          },
+          "clearly_better": false
+        },
+        "gru_tuned_vs_rsf": {
+          "auroc_gain": {
+            "estimate": -0.043,
+            "ci95": [
+              -0.067,
+              -0.0222
+            ]
+          },
+          "clearly_better": false
+        },
+        "gru_tuned_vs_rsf_tuned": {
+          "auroc_gain": {
+            "estimate": -0.0395,
+            "ci95": [
+              -0.0638,
+              -0.0181
+            ]
+          },
+          "clearly_better": false
+        }
+      }
+    },
+    "3y": {
+      "auroc": {
+        "rsf": 0.8363,
+        "rsf_tuned": 0.8336,
+        "gru": 0.8153,
+        "gru_tuned": 0.8055
+      },
+      "gains": {
+        "rsf_tuned_vs_rsf": {
+          "auroc_gain": {
+            "estimate": -0.0027,
+            "ci95": [
+              -0.0074,
+              0.0019
+            ]
+          },
+          "clearly_better": false
+        },
+        "gru_tuned_vs_gru": {
+          "auroc_gain": {
+            "estimate": -0.0098,
+            "ci95": [
+              -0.0227,
+              0.0017
+            ]
+          },
+          "clearly_better": false
+        },
+        "gru_tuned_vs_rsf": {
+          "auroc_gain": {
+            "estimate": -0.0308,
+            "ci95": [
+              -0.0516,
+              -0.0104
+            ]
+          },
+          "clearly_better": false
+        },
+        "gru_tuned_vs_rsf_tuned": {
+          "auroc_gain": {
+            "estimate": -0.0281,
+            "ci95": [
+              -0.0488,
+              -0.0079
+            ]
+          },
+          "clearly_better": false
+        }
+      }
+    }
+  },
+  "progression": {
+    "mae": {
+      "last_value": 2.0929,
+      "lmm": 1.9622,
+      "rate_gru": 1.9769,
+      "rate_gru_tuned": 1.9709
+    },
+    "gains": {
+      "rate_gru_tuned_vs_rate_gru": {
+        "mae_gain_db": {
+          "estimate": 0.006,
+          "ci95": [
+            -0.0205,
+            0.04
+          ]
+        },
+        "clearly_better": false
+      },
+      "rate_gru_tuned_vs_lmm": {
+        "mae_gain_db": {
+          "estimate": -0.0087,
+          "ci95": [
+            -0.0534,
+            0.036
+          ]
+        },
+        "clearly_better": false
+      }
+    }
+  },
+  "decision": {
+    "onset": {
+      "2y": "rsf (default settings, unchanged)",
+      "3y": "rsf (default settings, unchanged)"
+    },
+    "progression": "lmm (unchanged)",
+    "changes_shipped_models": false
+  },
+  "seconds": 348.9
+}

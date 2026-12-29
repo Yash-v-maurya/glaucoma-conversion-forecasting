@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite every dataset you use (docs/DATA_CARD.md)."
+title: "Glaucoma Outlook: visual-field forecasting for eyes under glaucoma monitoring"
+version: 0.1.0
+date-released: 2026-11-17
+license: MIT
+authors:
+  - given-names: Navaneeth
+    family-names: Bhaskar
+    affiliation: "NMAM Institute of Technology, Nitte (Deemed to be University)"
+  - given-names: Yash V.
+    family-names: Maurya
+    affiliation: "NMAM Institute of Technology, Nitte (Deemed to be University)"

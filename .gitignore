@@ -1,0 +1,29 @@
+# datasets and per-patient tables never go into git; the frozen splits, result summaries
+# and the trained engine do (leading slash = repo root only; src/glaucoma_outlook/data/ is code)
+/data/**
+!/data/**/
+!/data/splits/*.json
+!/data/results/*.json
+!/data/results/*.md
+!/data/models/engine_v1/*
+!/data/processed/cohort_report.json
+!/data/interim/harmonise_report.json
+/outputs/
+/mlruns/
+
+# python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# not part of this repository: local only
+/paper/
+/tests/paper/
+/docs/TRIPOD_AI.md

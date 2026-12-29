@@ -1,0 +1,37 @@
+{
+  "uwhvf": {
+    "rows_in": 28943,
+    "duplicates_dropped": 0,
+    "age_under_5_set_missing": 12,
+    "age_5_to_18_kept": 134,
+    "sex_unknown_tests": 5546,
+    "tests": 28943,
+    "patients": 3871,
+    "eyes": 7428,
+    "sex": {
+      "F": 1582,
+      "M": 1373,
+      "unknown": 916
+    },
+    "tests_per_eye_median": 3.0,
+    "follow_up_years_median": 2.4914,
+    "age_missing_tests": 12,
+    "implausible_mtd_gt_10dB_tests": 29
+  },
+  "rotterdam": {
+    "rows_in": 4863,
+    "threshold_minus1_set_0dB": 35539,
+    "iop_minus1_set_missing": 603,
+    "tests": 4863,
+    "patients": 139,
+    "eyes": 278,
+    "sex": {
+      "M": 80,
+      "F": 59
+    },
+    "tests_per_eye_median": 18.0,
+    "follow_up_years_median": 9.312799452429847,
+    "age_missing_tests": 0,
+    "implausible_mtd_gt_10dB_tests": 0
+  }
+}

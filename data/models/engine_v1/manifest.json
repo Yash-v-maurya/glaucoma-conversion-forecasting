@@ -1,0 +1,15 @@
+{
+ "name": "engine_v1",
+ "created": "2026-11-27T16:21:44+00:00",
+ "splits_sha256": "fa2b825bf4761abe4ef4bd3059baa75b7bf6c11ad5b72943177ed257aaffeb09",
+ "packages": {
+  "glaucoma-outlook": "0.1.0",
+  "scikit-learn": "1.9.1",
+  "scikit-survival": "0.28.0"
+ },
+ "files": {
+  "engine.json": "5f2bdcda6530050a7f5be202793a9a89818d19b60c3d136fe1fb73c741b82638",
+  "rsf.joblib": "8d148d931b164284a411bb9fd0b772c61bab473b4eea44d5d603d4fb80deca5b"
+ },
+ "seconds": 14.5
+}

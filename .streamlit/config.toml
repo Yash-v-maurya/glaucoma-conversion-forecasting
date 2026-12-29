@@ -1,0 +1,11 @@
+# Used when Streamlit is started from this folder. `outlook ui` passes the same settings.
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "127.0.0.1"
+headless = true
+maxUploadSize = 1
+
+[client]
+toolbarMode = "viewer"  # no "Deploy" button: this tool is local only

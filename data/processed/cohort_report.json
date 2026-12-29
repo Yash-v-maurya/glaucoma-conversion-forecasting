@@ -1,0 +1,99 @@
+{
+  "config": {
+    "criterion": "moderate",
+    "horizons": [
+      2.0,
+      3.0
+    ],
+    "min_context": 3,
+    "min_progression_tests": 3
+  },
+  "exclusions": {
+    "rotterdam": {
+      "implausible_mtd_tests": 0,
+      "eyes_lost": 0
+    },
+    "uwhvf": {
+      "implausible_mtd_tests": 29,
+      "eyes_lost": 0
+    }
+  },
+  "cohorts": {
+    "rotterdam": {
+      "eyes": 278,
+      "eyes_with_any_field_loss_test": 259,
+      "eyes_confirmed_onset": 242,
+      "eyes_onset_at_first_test": 208,
+      "eyes_awaiting_confirmation": 4,
+      "onset_cohort": {
+        "eyes": 60,
+        "patients": 56,
+        "converters": 24,
+        "landmark_rows": 541,
+        "2y": {
+          "labelled": 528,
+          "positive": 53,
+          "censored": 13
+        },
+        "3y": {
+          "labelled": 462,
+          "positive": 76,
+          "censored": 79
+        }
+      },
+      "progression_cohort": {
+        "eyes": 240,
+        "patients": 139,
+        "entry_stage": {
+          "early": 97,
+          "advanced": 80,
+          "moderate": 63
+        }
+      }
+    },
+    "uwhvf": {
+      "eyes": 7428,
+      "eyes_with_any_field_loss_test": 5379,
+      "eyes_confirmed_onset": 4039,
+      "eyes_onset_at_first_test": 3482,
+      "eyes_awaiting_confirmation": 582,
+      "onset_cohort": {
+        "eyes": 792,
+        "patients": 538,
+        "converters": 181,
+        "landmark_rows": 2008,
+        "2y": {
+          "labelled": 1942,
+          "positive": 162,
+          "censored": 66
+        },
+        "3y": {
+          "labelled": 1477,
+          "positive": 231,
+          "censored": 531
+        }
+      },
+      "progression_cohort": {
+        "eyes": 1714,
+        "patients": 1127,
+        "entry_stage": {
+          "moderate": 641,
+          "early": 605,
+          "advanced": 468
+        }
+      }
+    }
+  },
+  "criterion_sensitivity": {
+    "rotterdam": {
+      "lenient": 251,
+      "moderate": 242,
+      "strict": 213
+    },
+    "uwhvf": {
+      "lenient": 5265,
+      "moderate": 4039,
+      "strict": 3254
+    }
+  }
+}
